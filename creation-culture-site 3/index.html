@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creation Culture — Mentorship Studio</title>
+<meta name="claude:search" content="Marketing website for Creation Culture, a graphic design mentorship program for young artists. Three pages (Program Pipeline, Our Team, Give Back) presented as a design-editor file with a layers panel, version history, rounded artboards on a gridded desk, a notes panel on the right for asks, highlight reels and team comments, and a pen tool for drawing on the page. Visitors browse programs, vote on the next class and apply to mentor.">
+<meta name="description" content="Creation Culture is a mentorship studio where young artists learn design from the people who do it for a living.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Intro: brand strokes spiral into a ring, land on the logo, then open onto the site. Click or press any key to skip. -->
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas></canvas>
+  <img src="assets/cc-logo-cyan.svg" alt="">
+</div>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <a class="brand" href="#" data-act="go" data-page="home"><img src="assets/cc-logo-cyan.svg" alt="">Creation Culture</a>
+  <span class="crumb">Mentorship Studio &nbsp;/&nbsp; <span id="crumb">Program Pipeline</span></span>
+  <button type="button" class="top-btn narrow-hide" id="bigBtn" data-act="big" aria-pressed="false" aria-label="Larger text" title="Larger text">A+</button>
+  <button type="button" class="top-btn" id="sideBtn" data-act="side" aria-pressed="false" aria-controls="side" aria-label="Notes" title="Notes">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span class="wide-only">Notes</span><span class="badge" id="sideCount"></span>
+  </button>
+  <button type="button" class="top-btn" id="verBtn" data-act="versions" aria-pressed="false" aria-label="Version control" title="Version control">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+    <span class="wide-only">Versions</span>
+  </button>
+  <button type="button" class="top-give" data-act="go" data-page="give">Give Back</button>
+</header>
+
+<!-- Narrow screens: pages become a tab row -->
+<nav class="mnav" id="mnav" aria-label="Pages"></nav>
+<div class="mver" id="mver" role="group" aria-label="Version history" hidden></div>
+
+<div class="shell">
+  <aside class="panel" id="panel" role="navigation" aria-label="Site menu"></aside>
+
+  <div class="canvas">
+    <div class="ruler-x" aria-hidden="true" id="rulerX"><span class="ruler-corner"></span></div>
+    <div class="ruler-y" aria-hidden="true"></div>
+
+    <main id="main"></main>
+
+    <!-- Draw on the page: strokes are kept per page on this device -->
+    <div class="ink" id="ink" aria-hidden="true"></div>
+    <div class="tools-wrap">
+      <div class="tools" id="tools" role="toolbar" aria-label="Drawing tools"></div>
+    </div>
+    <span class="sr" role="status" id="inkStatus"></span>
+  </div>
+
+  <!-- Notes panel: asks, highlight reels and comments from the team -->
+  <aside class="side" id="side" aria-label="Notes from the team"></aside>
+</div>
+
+<div class="sweep" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cc-rough" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></svg>
+
+<noscript><p style="padding:24px">Creation Culture is a mentorship studio where young artists learn design from the people who do it for a living. This site needs JavaScript to display.</p></noscript>
+<script src="js/app.js"></script>
+</body>
+</html>
