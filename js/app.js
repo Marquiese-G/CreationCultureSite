@@ -61,8 +61,8 @@
     'prog-2-0': P.sparkup, 'prog-2-1': P.presenting, 'prog-2-2': P.magazines,
     'pipe-0': P.drawing, 'pipe-2': P.figma,
     'work-0': P.sparkup, 'work-1': P.fittied, 'work-2': P.sketch, 'work-3': P.figma,
-    'about-mentor': P.screen, 'give-hero': P.board, 'give-1': P.magazines, 'give-2': P.drawing, 'give-3': P.figma,
-    'reel-0': P.screen, 'reel-1': P.board, 'reel-2': P.presenting, 'reel-3': P.figma
+    'about-mentor': P.screen, 'give-hero': P.board,
+    'reel-0': P.presenting, 'reel-1': P.magazines, 'reel-2': P.drawing
   };
   // Mock-up of the Creation Culture certificate, drawn in the page so it uses the brand fonts. Swap for a photo or the real design later.
   const CERT = `<svg class="cert" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mock-up of a Creation Culture certificate of completion in graphic design">
@@ -160,7 +160,53 @@
       <text x="280" y="248" font-family="'MomoTrustSans',sans-serif" font-size="9" fill="#000">Mentor critique</text>
     </g>
   </svg>`;
-  const MOCK = { 'pipe-0': INTRO, 'pipe-1': CERT, 'pipe-2': ACCEL, 'pipe-3': INTERN };
+  // Design Challenges tab: brief, critique, showcase. Drawn so the tab does not reuse the accelerator's photos.
+  const svgMock = (label, body) => `<svg class="cert" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}">${body}</svg>`;
+  const T = { b: `font-family="'HardBlock',sans-serif"`, d: `font-family="'Momo Trust Display','MomoTrustSans',sans-serif"`, s: `font-family="'MomoTrustSans',sans-serif"` };
+  const CH_BRIEF = svgMock('Mock-up of a design challenge brief pinned to a board', `
+    <rect width="400" height="300" fill="#F4F7B4"/>
+    <g transform="rotate(-3 200 150)">
+      <rect x="80" y="46" width="256" height="222" rx="8" fill="#000"/>
+      <rect x="70" y="36" width="256" height="222" rx="8" fill="#fff" stroke="#000" stroke-width="3"/>
+      <rect x="88" y="56" width="74" height="20" rx="6" fill="#0BFFFF" stroke="#000" stroke-width="1.500"/>
+      <text x="125" y="70" text-anchor="middle" ${T.d} font-size="10" fill="#000">Open brief</text>
+      <text x="88" y="112" ${T.b} font-size="30" fill="#000">DESIGN</text>
+      <text x="88" y="142" ${T.b} font-size="30" fill="#000">CHALLENGE</text>
+      <path d="M88 156h220" stroke="#000" stroke-width="1.500"/>
+      <text x="88" y="176" ${T.s} font-size="10" fill="#000">Set by a mentor or partner studio</text>
+      <g fill="#d9dde4"><rect x="88" y="190" width="220" height="6" rx="3"/><rect x="88" y="204" width="190" height="6" rx="3"/><rect x="88" y="218" width="140" height="6" rx="3"/></g>
+      <text x="88" y="246" ${T.s} font-size="8.500" fill="#3a4252">Short. Open to every student.</text>
+    </g>
+    <circle cx="206" cy="34" r="11" fill="#0039A4" stroke="#000" stroke-width="3"/>`);
+  const CH_CRIT = svgMock('Mock-up of a student design with two critique notes', `
+    <rect width="400" height="300" fill="#0039A4"/>
+    <g transform="rotate(3 150 160)">
+      <rect x="52" y="62" width="176" height="190" rx="8" fill="#fff" stroke="#000" stroke-width="3"/>
+      <rect x="68" y="78" width="144" height="92" rx="6" fill="#5EFFB6" stroke="#000" stroke-width="2"/>
+      <circle cx="108" cy="124" r="22" fill="#0BFFFF" stroke="#000" stroke-width="2"/><rect x="140" y="104" width="56" height="40" rx="6" fill="#fff" stroke="#000" stroke-width="2"/>
+      <g fill="#d9dde4"><rect x="68" y="184" width="144" height="6" rx="3"/><rect x="68" y="198" width="110" height="6" rx="3"/></g>
+      <text x="68" y="236" ${T.s} font-size="9" fill="#3a4252">Student submission</text>
+    </g>
+    <g stroke="#000" stroke-width="3" stroke-linejoin="round">
+      <path d="M232 40h136a8 8 0 0 1 8 8v62a8 8 0 0 1-8 8h-98l-22 20v-20h-16a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8z" fill="#0BFFFF"/>
+      <path d="M256 158h118a8 8 0 0 1 8 8v64a8 8 0 0 1-8 8h-20v20l-22-20h-76a8 8 0 0 1-8-8v-64a8 8 0 0 1 8-8z" fill="#fff"/>
+    </g>
+    <text x="242" y="72" ${T.b} font-size="20" fill="#000">CRITIQUE</text>
+    <g fill="#000" opacity=".8"><rect x="242" y="84" width="118" height="5" rx="2.500"/><rect x="242" y="96" width="86" height="5" rx="2.500"/></g>
+    <text x="264" y="186" ${T.d} font-size="12" fill="#000">From a mentor</text>
+    <g fill="#d9dde4"><rect x="264" y="198" width="104" height="5" rx="2.500"/><rect x="264" y="210" width="72" height="5" rx="2.500"/></g>`);
+  const CH_SHOW = svgMock('Mock-up of three framed student pieces, the middle one marked as shown to partners', `
+    <rect width="400" height="300" fill="#5EFFB6"/>
+    <path d="M0 232h400" stroke="#000" stroke-width="3"/>
+    <g stroke="#000" stroke-width="3">
+      <rect x="34" y="84" width="92" height="116" fill="#fff"/><rect x="46" y="96" width="68" height="92" fill="#0BFFFF" stroke-width="2"/>
+      <rect x="274" y="84" width="92" height="116" fill="#fff"/><rect x="286" y="96" width="68" height="92" fill="#F4F7B4" stroke-width="2"/>
+      <rect x="140" y="48" width="120" height="160" fill="#000" stroke="none"/><rect x="132" y="40" width="120" height="160" fill="#fff"/><rect x="146" y="54" width="92" height="132" fill="#0039A4" stroke-width="2"/>
+    </g>
+    <polygon transform="translate(192 120) scale(.62) translate(-50 -48)" points="50,10 61,37 90,39 68,58 75,86 50,71 25,86 32,58 10,39 39,37" fill="#0BFFFF" stroke="#0BFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="98" y="246" width="204" height="30" rx="8" fill="#000"/>
+    <text x="200" y="266" text-anchor="middle" ${T.b} font-size="14" fill="#fff">SHOWN TO PARTNERS</text>`);
+  const MOCK = { 'pipe-0': INTRO, 'pipe-1': CERT, 'pipe-2': ACCEL, 'pipe-3': INTERN, 'prog-2-0': CH_BRIEF, 'prog-2-1': CH_CRIT, 'prog-2-2': CH_SHOW };
   // Photo or logo slot. With no image for the key it shows a labelled placeholder.
   // Earlier versions of the site (Sketch, Wireframe, Draft) were made before the photos existed, so they show placeholders.
   const imgOn = () => S.hist == null || S.hist === 3;
@@ -175,18 +221,18 @@
   const HASH = { home: '', about: 'team', give: 'give' };
   const FIRST = { home: 'cover', about: 'about', give: 'give' };
   const TREE = {
-    home: [['cover', 'Welcome'], ['start', 'Start here'], ['programs', 'Programs'], ['pipeline', 'How the program works'], ['p1', 'Step 1: Intro Class', 1], ['p2', 'Step 2: Certification', 1], ['p3', 'Step 3: Accelerator', 1], ['p4', 'Step 4: Internship', 1], ['work', 'Student work'], ['vote', 'Student vote'], ['partners', 'Partners'], ['involved', 'Get involved'], ['footer', 'Contact and links']],
+    home: [['cover', 'Welcome'], ['start', 'Start here'], ['programs', 'Programs'], ['pipeline', 'How the program works'], ['p1', 'Step 1: Intro Class', 1], ['p2', 'Step 2: Certification', 1], ['p3', 'Step 3: Accelerator', 1], ['p4', 'Step 4: Internship', 1], ['work', 'Student work'], ['voices', 'Student voices'], ['vote', 'Student vote'], ['partners', 'Partners'], ['involved', 'Get involved'], ['footer', 'Contact and links']],
     about: [['about', 'About us'], ['mentors', 'Mentors'], ['mentor', 'Become a mentor'], ['report', 'Annual report'], ['footer', 'Contact and links']],
-    give: [['give', 'Give back'], ['ways', 'Ways to give'], ['studio', 'Hire the studio'], ['gallery', 'Gallery'], ['footer', 'Contact and links']]
+    give: [['give', 'Give back'], ['ways', 'Ways to give'], ['studio', 'Hire the studio'], ['footer', 'Contact and links']]
   };
   const SWATCHES = [['CC DARK BLUE', '#0039A4', '#ffffff'], ['CC CYAN', '#0BFFFF', '#000000'], ['CC MINT', '#5EFFB6', '#000000']];
   const PATHS = [
     ['Students and parents', 'See the four steps from a first class to a first internship, and how to apply.', 'How the program works', 'home', 'pipeline'],
-    ['Designers', 'Teach a class, review student work or set a design challenge.', 'Become a mentor', 'about', 'mentor'],
+    ['Designers', 'Teach a class, review student work or create a design challenge.', 'Become a mentor', 'about', 'mentor'],
     ['Funders and partners', 'See the ways to support a student or a program, and ask for our annual report.', 'Ways to give back', 'give', 'ways']
   ];
   const TABS = [
-    { title: 'Intro Classes', body: 'Eight-week studio classes covering the fundamentals: drawing, typography, layout and the software working designers use every day. No portfolio or experience needed.', cta: 'Apply to the intro program' },
+    { title: 'Intro Classes', body: 'Eight-week studio classes covering the fundamentals: drawing, typography, layout and the software working designers use every day. Classes are free, and no portfolio or experience is needed.', cta: 'Apply to the intro program' },
     { title: 'Accelerator — Internship Tracks', body: 'For students who have finished an intro class. Small cohorts work on real briefs with a mentor and leave with a portfolio ready for internship applications.', cta: 'Apply to the accelerator' },
     { title: 'Design Challenges', body: 'Short, open briefs set by mentors and partner studios. Students submit work, get a critique, and the strongest pieces are shown to our partners.', cta: 'Join the next challenge' }
   ];
@@ -208,17 +254,17 @@
     { name: 'Francis Kamara', role: 'Graphic Design Mentor', work: 'Designer, Illustrator for Print & Apparel', link: 'https://www.linkedin.com/in/francis-kamara-71544b22/' },
     { name: 'Roger Starkweather', role: 'Advisory Board', work: 'Founder & CEO, ANEW Brand Design Studio', link: 'https://linkedin.com/in/rogerstarkweather', board: true }
   ];
-  const PARTNERS = [['YouthForce', 'Boys & Girls Clubs of King County'], ['Urban League', 'of Metropolitan Seattle']];
+  const PARTNERS = [['YouthForce', 'Boys & Girls Clubs of King County. Host of our in-person mentorship cohorts.'], ['Urban League', 'of Metropolitan Seattle']];
   const WORK = [
-    ['SparkUp', 'Pavlo S.', 'A mobile app that helps high schoolers explore career and job opportunities. Designed in a virtual 1:1 mentorship.'],
-    ['Fittied', 'Loyan and team', 'A mobile app for fashion enthusiasts to share styles. Designed in an in-person cohort with the Boys & Girls Club.'],
+    ['SparkUp', 'Pavlo S.', 'A mobile app that helps high schoolers explore career and job opportunities. Designed in a virtual 1:1 mentorship. Pavlo plans to keep developing it and study graphic design.'],
+    ['Fittied', 'Loyan and team', 'A mobile app for fashion enthusiasts to share styles. Designed in an in-person cohort with the Boys & Girls Club. Loyan plans to keep developing it and study graphic design.'],
     ['Welcome screen wireframe', 'Class workshop', 'A first screen drawn by hand on the app wireframe board.'],
     ['App screens in progress', 'Class workshop', 'Turning printed references into screens in the design tool.']
   ];
   const DISCIPLINES = ['Graphic / Publishing', '3D / Motion', 'UX / UI / Product', 'Print / Apparel', 'Games / Entertainment', 'Other'];
   const WAYS = [
-    ['Donate', 'Classes are free for every student. A gift of any size helps keep them that way.', 'Donate with PayPal', 'ext', DONATE_URL],
-    ['Give Mentor Time', 'Lead a class, run a critique or set a design challenge. A few hours a month goes a long way.', 'Become a mentor', 'mentor'],
+    ['Donate', 'Give any amount, once or monthly, through PayPal.', 'Donate with PayPal', 'ext', DONATE_URL],
+    ['Give Mentor Time', 'Lead a class, run a critique or create a design challenge. A few hours a month goes a long way.', 'Become a mentor', 'mentor'],
     ['Volunteer', 'Help at an event, support a classroom, or share your design and career experience with students.', 'Sign up to volunteer', 'ext', VOLUNTEER_URL],
     ['Host an Intern', 'Bring an accelerator graduate into your studio for a summer placement.', 'Host an intern', 'mail'],
     ["Sponsor a Student", "Cover one student's materials, software and certification for a full program year.", 'Sponsor a student', 'mail'],
@@ -234,15 +280,21 @@
   const DECOR = [['star', '#0BFFFF', 96, -14], ['rings', '#0039A4', 150, 10], ['spark', '#5EFFB6', 88, 0], ['star', '#000000', 70, 18], ['rings', '#5EFFB6', 130, -8], ['star', '#0039A4', 110, -20], ['spark', '#0BFFFF', 100, 12], ['star', '#5EFFB6', 84, 8], ['rings', '#000000', 120, 14], ['spark', '#0039A4', 76, 0], ['star', '#0BFFFF', 120, 22], ['rings', '#0BFFFF', 140, -12], ['star', '#000000', 64, -10], ['spark', '#5EFFB6', 96, 6]];
   const VERSIONS = [[null, 'Current', 'The live site'], [3, 'Final', 'Internship / Scholarship'], [2, 'Draft', 'Accelerator'], [1, 'Wireframe', 'Certification'], [0, 'Sketch', 'Intro Class']];
   const INK = [['Black', '#000000'], ['Blue', '#0039A4'], ['Cyan', '#0BFFFF'], ['Mint', '#5EFFB6'], ['White', '#FFFFFF']];
+  const QUOTES = [
+    ['It made me educated in the topic, and eager to learn more.', 'Boys & Girls Club student'],
+    ['Helped me go beyond what I expected', 'Pavlo S., high school senior'],
+    ['I learned how I could design things myself.', 'Boys & Girls Club student']
+  ];
+  // A note is left out on the page that already says the same thing in its own content.
+  const SIDE_SKIP = { home: ['impact', 'q1', 'q2', 'q3'], about: ['impact'], give: [] };   // asks stay on every page
   // Notes panel. kind: ask | highlight | comment. "on" pins a note to a section: [page, layer, label].
   const SIDE = [
-    { id: 'reel', kind: 'highlight', tint: '#ffffff', cls: 'reel-note', title: 'Mentorship highlights', reel: ['One-on-one at the workstation', 'Walking a class through the app wireframe board', 'Presenting app design references', 'Building app screens together'], on: ['about', 'mentors', 'Mentors'] },
+    { id: 'reel', kind: 'highlight', tint: '#ffffff', cls: 'reel-note', title: 'Mentorship highlights', reel: ['Presenting app design references', 'Pulling references from magazines', 'Working an idea out on paper'], on: ['about', 'mentors', 'Mentors'] },
     { id: 'impact', kind: 'highlight', tint: '#5EFFB6', label: 'Impact', stat: [STUDENTS_SERVED, 'Total students served'] },
-    { id: 'goal', kind: 'ask', tint: '#0039A4', cls: 'on-blue', title: 'Help us reach our donation goal for the 2027 programming year.', body: 'Classes are free for every student. Your support keeps them that way.', meter: true, href: ['Donate', DONATE_URL], on: ['give', 'ways', 'Ways to give'] },
-    { id: 'mentor', kind: 'ask', tint: '#0BFFFF', title: 'Working designer? Teach a class, run a portfolio review or create a design challenge.', cta: ['Become a mentor', 'about', 'mentor'] },
-    { id: 'q1', kind: 'comment', tint: '#ffffff', quote: 'It made me educated in the topic, and eager to learn more.', by: 'Boys & Girls Club student' },
-    { id: 'q2', kind: 'comment', tint: '#C8FFE6', quote: 'Helped me go beyond what I expected', by: 'Pavlo S., high school senior', on: ['home', 'work', 'Student work'] },
-    { id: 'q3', kind: 'comment', tint: '#ffffff', quote: 'I learned how I could design things myself.', by: 'Boys & Girls Club student' }
+    { id: 'goal', kind: 'ask', tint: '#0039A4', cls: 'on-blue', title: 'Help us reach our donation goal for the 2027 programming year.', meter: true, href: ['Donate', DONATE_URL], on: ['give', 'ways', 'Ways to give'] },
+    { id: 'mentor', kind: 'ask', tint: '#0BFFFF', title: 'Working designer? Give a few hours a month as a mentor.', cta: ['Become a mentor', 'about', 'mentor'] },
+    { id: 'volunteer', kind: 'ask', tint: '#F4F7B4', title: 'Help at an event or in a classroom.', href: ['Sign up to volunteer', VOLUNTEER_URL] },
+    ...QUOTES.map(([quote, by], i) => ({ id: 'q' + (i + 1), kind: 'comment', tint: i === 1 ? '#C8FFE6' : '#ffffff', quote, by }))
   ];
   const SIDE_KIND = { ask: 'Ask', highlight: 'Highlight reel', comment: 'Student voice' };
   const DOCK = 1180;   // the notes panel docks beside the canvas from this width; below it, it slides over
@@ -276,6 +328,7 @@
           ${done ? `<button type="button" class="btn btn-primary" data-act="vote-next">Next student</button>` : `<button type="submit" class="btn btn-primary">Submit vote</button>`}
         </div>
       </form>
+      <p class="vote-privacy">Your name stays on this device. It is not sent anywhere.</p>
       <p class="vote-note" role="status">${done ? `Thanks, ${esc(done.name)}. ${v.total} ${v.total === 1 ? 'vote' : 'votes'} so far.` : v.total ? `${v.total} ${v.total === 1 ? 'vote' : 'votes'} so far. Pick a class and put your name down.` : 'Pick a class and put your name down to cast the first vote.'}</p>`;
   }
 
@@ -305,7 +358,8 @@
         <h1 class="d1 rv-words">${words('Build your creative future')}</h1>
         <div class="cover-row">
           <div class="cover-copy rv">
-            <p class="lead">Creation Culture is a mentorship studio where young artists learn design from the people who do it for a living.</p>
+            <p class="lead">Creation Culture is a nonprofit mentorship studio where young artists learn design from the people who do it for a living.</p>
+            <ul class="facts"><li>Free for every student</li><li>Partners in Seattle and King County</li><li>${STUDENTS_SERVED} students served</li></ul>
             <div><a href="#" class="btn btn-primary" ${go('home', 'pipeline')}>See how the program works</a></div>
           </div>
           <div class="cover-art rv">
@@ -350,12 +404,12 @@
               <span class="step-num">${two(i)}</span>
               <h3 class="h3">${p.title}</h3>
               <p>${p.body}</p>
-              ${p.cta ? `<div style="padding-top:10px"><a href="${mailto('Apply: ' + p.title)}" class="btn btn-primary">Apply to this program</a></div>` : ''}
             </div>
             ${fig(p.img, 'rv', '', 'pipe-' + i)}
           </article>
         </div>`).join('')}
       </div>
+      <div class="pipe-end rv"><p>Ready to start? Applications are in Programs.</p><a href="#" class="btn btn-primary" ${go('home', 'programs')}>Apply to a program</a></div>
     </section>
 
     <section class="sec" data-layer="work">
@@ -363,6 +417,14 @@
       <div class="board stack rv">
         <div class="head-row"><h2 class="d2">Student work</h2><p>Projects made in our classes and the accelerator.</p></div>
         <div class="work">${WORK.map(([t, by, d], i) => `<figure class="rv"><div class="fig">${slot('Student project', 'work-' + i)}</div><figcaption><span>${t}</span><span>${by}</span>${d ? `<small>${d}</small>` : ''}</figcaption></figure>`).join('')}</div>
+      </div>
+    </section>
+
+    <section class="sec" data-layer="voices">
+      <span class="flabel">Student voices</span>
+      <div class="board rainbow voices rv">
+        <h2>In their words</h2>
+        <div class="cols3">${QUOTES.map(([q, by]) => `<figure class="voice rv"><blockquote>\u201c${q}\u201d</blockquote><figcaption>${by}</figcaption></figure>`).join('')}</div>
       </div>
     </section>
 
@@ -384,7 +446,7 @@
       <span class="flabel">Partners</span>
       <div class="board stack rv">
         <div class="head-row"><h2 class="d2">Partners &amp; schools</h2><p>The studios, schools and companies that host our interns, visit our classes and fund the work.</p></div>
-        <div class="partners">${PARTNERS.map(([n, sub]) => `<div class="partner rv"><b>${n}</b>${sub ? `<span>${sub}</span>` : ''}</div>`).join('')}<a class="partner partner-add rv" href="${mailto('Partner with Creation Culture')}"><b>Your organization</b><span>Partner with us</span></a></div>
+        <div class="partners">${PARTNERS.map(([n, sub]) => `<div class="partner rv"><b>${n}</b>${sub ? `<span>${sub}</span>` : ''}</div>`).join('')}</div>
       </div>
     </section>
 
@@ -403,7 +465,7 @@
   };
   function tabPanel() {
     const t = TABS[S.tab];
-    return `<div class="tab-body"><p>${t.body}</p><a href="${mailto(t.cta)}" class="btn btn-cyan">${t.cta}</a></div>
+    return `<div class="tab-body"><p>${t.body}</p><a href="${mailto(t.cta)}&body=${encodeURIComponent('Name:\nSchool and grade:\nProgram: ' + t.title + '\nA little about you:\n')}" class="btn btn-cyan">${t.cta}</a></div>
       <div class="cols3 tabpanel-imgs">${TAB_IMGS.map((l, j) => fig(l, 'on-dark', '', `prog-${S.tab}-${j}`)).join('')}</div>`;
   }
   const mentorForm = () => S.mentorSent
@@ -433,7 +495,7 @@
       <span class="flabel">Become a mentor</span>
       <div class="board split top rv">
         <div class="mentor-copy">
-          <div class="intro-txt"><h2 class="d2">Become a mentor</h2><p>Teach a class, run a portfolio review or set a design challenge. Tell us what you do and we'll find the right fit.</p></div>
+          <div class="intro-txt"><h2 class="d2">Become a mentor</h2><p>Teach a class, run a portfolio review or create a design challenge. Tell us what you do and we'll find the right fit.</p></div>
           <div id="mentorSlot">${mentorForm()}</div>
         </div>
         ${fig('Image from class', '', '', 'about-mentor')}
@@ -475,15 +537,11 @@
         <div><h2>Work with our studio</h2><p>We offer branding, marketing and digital design services through teams of professional designers and rising creatives.</p></div>
         <a class="btn btn-primary" href="${CONSULT_URL}" ${ext}>Request a consultation</a>
       </div>
-    </section>
-    <section class="sec" data-layer="gallery">
-      <span class="flabel">Gallery</span>
-      <div class="board cols3 rv">${[1, 2, 3].map(n => fig('Image from class', 'rv', '', 'give-' + n)).join('')}</div>
     </section>`;
 
   const live = () => `
     <div class="col" id="col">
-      <div class="decor" aria-hidden="true">${DECOR.map(([kind, c, size, rot], i) => `<div data-decor style="--s:${size}px;--rot:${rot}deg"><div class="${kind === 'rings' ? 'spin-sway' : i % 2 ? 'spin-cw' : 'spin-ccw'}" style="--dur:${kind === 'rings' ? 5 + i * 0.4 : 26 + i * 3}s">${kind === 'star' ? STAR(c) : kind === 'rings' ? RINGS(c) : SPARK(c)}</div></div>`).join('')}</div>
+      <div class="decor" aria-hidden="true">${DECOR.map(([kind, c, size, rot], i) => `<div data-decor data-ar="${kind === 'rings' ? 0.69 : 1}" style="--s:${size}px;--rot:${rot}deg"><div class="${kind === 'rings' ? 'spin-sway' : i % 2 ? 'spin-cw' : 'spin-ccw'}" style="--dur:${kind === 'rings' ? 5 + i * 0.4 : 26 + i * 3}s">${kind === 'star' ? STAR(c) : kind === 'rings' ? RINGS(c) : SPARK(c)}</div></div>`).join('')}</div>
       ${S.page === 'home' ? home() : S.page === 'about' ? about() : give()}
       ${footer()}
     </div>`;
@@ -492,9 +550,9 @@
   const X = 'linear-gradient(to top right,transparent calc(50% - 1px),currentColor calc(50% - 1px),currentColor calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),currentColor calc(50% - 1px),currentColor calc(50% + 1px),transparent calc(50% + 1px))';
   const HAND = "'Caveat',cursive", SANS = "'MomoTrustSans',sans-serif", BLOCK = "'HardBlock',sans-serif", DISP = "'Momo Trust Display','MomoTrustSans',sans-serif";
   const V = [
-    { '--desk': '#ffffff', '--frame-line': '#0039A4', '--line': '#0039A4', '--ink': '#0039A4', '--fd': HAND, '--fh': HAND, '--fb': HAND, '--tt': 'none', '--dlh': '1', '--dw': '700', '--fill-blue': '#ffffff', '--on-blue': '#0039A4', '--body-on': 'transparent', '--body-c': 'transparent', '--greek': 'linear-gradient(transparent 44%,#0039A4 44%,#0039A4 54%,transparent 54%)', '--fill-cyan': '#ffffff', '--btn-bg': '#ffffff', '--btn-fg': '#0039A4', '--fig-bg': '#ffffff', '--xbox': X, '--img-op': '0', '--rough': 'url(#cc-rough)', '--wob': '1', '--grid': 'linear-gradient(rgba(0,57,164,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,57,164,.12) 1px,transparent 1px)', '--grid-size': '24px 24px', '--pop': '0', '--num': '#0039A4', '--fill-black': '#ffffff', '--on-black': '#0039A4', '--fsa': '0.5' },
-    { '--desk': '#ffffff', '--frame-line': '#000000', '--line': '#000000', '--ink': '#000000', '--fd': SANS, '--fh': SANS, '--fb': SANS, '--tt': 'none', '--dlh': '1.02', '--dw': '700', '--fill-blue': '#e9ebef', '--on-blue': '#000000', '--body-on': '#000000', '--body-c': '#000000', '--greek': 'none', '--fill-cyan': '#e9ebef', '--btn-bg': '#ffffff', '--btn-fg': '#000000', '--fig-bg': '#f4f5f7', '--xbox': X, '--img-op': '0', '--rough': 'none', '--wob': '0', '--grid': 'none', '--grid-size': 'auto', '--pop': '0', '--num': '#000000', '--fill-black': '#e9ebef', '--on-black': '#000000', '--fsa': 'none' },
-    { '--desk': '#e9ebef', '--frame-line': 'transparent', '--line': '#000000', '--ink': '#000000', '--fd': BLOCK, '--fh': DISP, '--fb': SANS, '--tt': 'uppercase', '--dlh': '.88', '--dw': '400', '--fill-blue': '#0039A4', '--on-blue': '#ffffff', '--body-on': '#ffffff', '--body-c': '#000000', '--greek': 'none', '--fill-cyan': '#0BFFFF', '--btn-bg': '#000000', '--btn-fg': '#ffffff', '--fig-bg': '#f4f5f7', '--xbox': 'none', '--img-op': '1', '--rough': 'none', '--wob': '0', '--grid': 'repeating-linear-gradient(90deg,rgba(11,255,255,.2) 0,rgba(11,255,255,.2) 6.3%,transparent 6.3%,transparent 8.333%)', '--grid-size': 'auto', '--pop': '0', '--num': '#0BFFFF', '--fill-black': '#000000', '--on-black': '#ffffff', '--fsa': 'none' }
+    { '--desk': '#ffffff', '--frame-line': '#0039A4', '--line': '#0039A4', '--ink': '#0039A4', '--fd': HAND, '--fh': HAND, '--fb': HAND, '--tt': 'none', '--dlh': '1', '--dw': '700', '--fill-blue': '#ffffff', '--on-blue': '#0039A4', '--body-on': 'transparent', '--body-c': 'transparent', '--greek': 'linear-gradient(transparent 44%,#0039A4 44%,#0039A4 54%,transparent 54%)', '--fill-cyan': '#ffffff', '--btn-bg': '#ffffff', '--btn-fg': '#0039A4', '--fig-bg': '#ffffff', '--xbox': X, '--img-op': '0', '--rough': 'none', '--rad': '255px 15px 225px 15px/15px 225px 15px 255px', '--wob': '1', '--grid': 'linear-gradient(rgba(0,57,164,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,57,164,.12) 1px,transparent 1px)', '--grid-size': '24px 24px', '--pop': '0', '--num': '#0039A4', '--fill-black': '#ffffff', '--on-black': '#0039A4', '--fsa': '0.5' },
+    { '--desk': '#ffffff', '--frame-line': '#000000', '--line': '#000000', '--ink': '#000000', '--fd': SANS, '--fh': SANS, '--fb': SANS, '--tt': 'none', '--dlh': '1.02', '--dw': '700', '--fill-blue': '#e9ebef', '--on-blue': '#000000', '--body-on': '#000000', '--body-c': '#000000', '--greek': 'none', '--fill-cyan': '#e9ebef', '--btn-bg': '#ffffff', '--btn-fg': '#000000', '--fig-bg': '#f4f5f7', '--xbox': X, '--img-op': '0', '--rough': 'none', '--rad': '0', '--wob': '0', '--grid': 'none', '--grid-size': 'auto', '--pop': '0', '--num': '#000000', '--fill-black': '#e9ebef', '--on-black': '#000000', '--fsa': 'none' },
+    { '--desk': '#e9ebef', '--frame-line': 'transparent', '--line': '#000000', '--ink': '#000000', '--fd': BLOCK, '--fh': DISP, '--fb': SANS, '--tt': 'uppercase', '--dlh': '.88', '--dw': '400', '--fill-blue': '#0039A4', '--on-blue': '#ffffff', '--body-on': '#ffffff', '--body-c': '#000000', '--greek': 'none', '--fill-cyan': '#0BFFFF', '--btn-bg': '#000000', '--btn-fg': '#ffffff', '--fig-bg': '#f4f5f7', '--xbox': 'none', '--img-op': '1', '--rough': 'none', '--rad': '0', '--wob': '0', '--grid': 'repeating-linear-gradient(90deg,rgba(11,255,255,.2) 0,rgba(11,255,255,.2) 6.3%,transparent 6.3%,transparent 8.333%)', '--grid-size': 'auto', '--pop': '0', '--num': '#0BFFFF', '--fill-black': '#000000', '--on-black': '#ffffff', '--fsa': 'none' }
   ];
   V[3] = Object.assign({}, V[2], { '--grid': 'none', '--pop': '1' });
   const VNAMES = ['Sketch', 'Wireframe', 'Draft', 'Final'], TILT = [-1.4, 1, -0.8, 1.6];
@@ -596,7 +654,7 @@
     <section class="vf two top" id="mentor" data-frame>${vnote('mentor')}
       <div style="display:flex;flex-direction:column;gap:22px">
         <h2 class="vd">Become a mentor</h2>
-        <p class="vbody" style="max-width:48ch">Teach a class, run a portfolio review or set a design challenge. Tell us what you do and we'll find the right fit.</p>
+        <p class="vbody" style="max-width:48ch">Teach a class, run a portfolio review or create a design challenge. Tell us what you do and we'll find the right fit.</p>
         ${S.mentorSent ? `<div class="vthanks" role="status"><span style="font-family:var(--fh);font-size:26px">Thanks, we got it.</span><span style="font-size:17px">Someone from the team will reach out within a week.</span></div>` : `
         <form class="vform" id="mentorForm">
           <label>Name<input name="name" required placeholder="First and last name"></label>
@@ -630,7 +688,7 @@
       <h2 class="vd">Four ways to help</h2>
       <div class="vgrid">${WAYS.map((w, i) => { const [t, b] = w; return `<article class="vway" style="--t:${TILT[i % 4]}"><span class="n">${two(i)}</span><h3 class="vh3" style="font-size:26px">${t}</h3><p class="vbody on" style="flex:1;font-size:17px">${b}</p>${wayLink(w, 'vbtn c vsm', true)}</article>`; }).join('')}</div>
     </section>
-    <section class="vf vgrid" data-frame>${vnote('gallery')}${[0, 1, 2].map(i => vfig('Image from class', TILT[i], '', 'give-' + (i + 1))).join('')}</section>`;
+`;
   const hist = () => {
     noteN = 0; const v = S.hist;
     return `<div class="vh${S.notes ? ' notes' : ''}" id="vh"><div class="vh-main"><div class="vh-col" id="vhcol"><div class="vh-pen" id="vhpen" aria-hidden="true"></div>
@@ -715,22 +773,27 @@
     </article></div>`;
   }
   // The notes column follows the version being viewed: early versions have fewer notes and no photos.
-  const sideAt = () => S.hist == null || S.hist === 3 ? SIDE : S.hist === 2 ? SIDE.filter(n => ['reel', 'impact', 'goal', 'mentor'].includes(n.id)) : SIDE.filter(n => ['reel', 'goal'].includes(n.id));
+  const sideAt = () => (S.hist == null || S.hist === 3 ? SIDE : S.hist === 2 ? SIDE.filter(n => ['reel', 'impact', 'goal', 'mentor'].includes(n.id)) : SIDE.filter(n => ['reel', 'goal'].includes(n.id))).filter(n => !SIDE_SKIP[S.page].includes(n.id));
   function renderSide(focusFilter) {
     const list = sideAt().filter(n => S.sideFilter === 'all' || n.kind === S.sideFilter);
     side.innerHTML = `<div class="side-grip" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize notes. Arrow keys resize, Home resets" aria-valuemin="${SIDE_MIN}" aria-valuemax="${sideMax()}" aria-valuenow="${S.sideW}" title="Drag to resize the notes"></div><div class="side-head" title="Drag to resize the notes"><h2>Notes</h2><span class="n">${sideAt().length}</span><button type="button" class="side-x" data-act="side" aria-label="Close notes" title="Close notes">${I.x}</button></div>
       <div class="side-filter" role="group" aria-label="Show">${[['all', 'All'], ['ask', 'Asks'], ['highlight', 'Highlights'], ['comment', 'Voices']].map(([k, l]) => `<button type="button" data-act="sfilter" data-k="${k}" aria-pressed="${S.sideFilter === k}">${l}</button>`).join('')}</div>
       <div class="side-list">${list.map(noteCard).join('') || '<p class="side-empty">Nothing here yet.</p>'}</div>`;
     if (focusFilter) { const b = $('.side-filter [aria-pressed=true]', side); if (b) b.focus({ preventScroll: true }); }
-    animateSide();
+    animateSide(!!focusFilter);
   }
-  function animateSide() {
+  let sideSeen = false;
+  function animateSide(quick) {
     const fills = $$('.meter-track i', side);
     if (!ready || !S.side) return;
-    if (motionOK()) $$('.note-wrap', side).forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: i * 60, easing: 'cubic-bezier(0.23,1,0.32,1)', fill: 'backwards' }));
-    if (motionOK()) $$('[data-count]', side).forEach(el => { const n = +el.dataset.count, t0 = performance.now(); const tick = now => { const u = Math.min(1, (now - t0) / 700); el.textContent = Math.round(n * (1 - Math.pow(1 - u, 3))); if (u < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+    if (motionOK() && quick) $('.side-list', side).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'cubic-bezier(0.23,1,0.32,1)' });
+    else if (motionOK()) $$('.note-wrap', side).forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 250, delay: Math.min(i, 5) * 40, easing: 'cubic-bezier(0.23,1,0.32,1)', fill: 'backwards' }));
+    if (motionOK() && !sideSeen) $$('[data-count]', side).forEach(el => { const n = +el.dataset.count, t0 = performance.now(); const tick = now => { const u = Math.min(1, (now - t0) / 500); el.textContent = Math.round(n * (1 - Math.pow(1 - u, 3))); if (u < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+    if ($('[data-count]', side)) sideSeen = true;
+    if (quick) { fills.forEach(f => { f.style.transition = 'none'; f.style.transform = `scaleX(${f.dataset.fill})`; }); return; }
     requestAnimationFrame(() => requestAnimationFrame(() => fills.forEach(f => { f.style.transform = `scaleX(${f.dataset.fill})`; })));
   }
+
   // Resizing: dragging the grip or the Notes bar widens the column and scales its contents; the canvas gives up the room.
   // Moving the pointer back over the page returns the notes to their base width so the page is the main thing again.
   const SIDE_MIN = 312, canvasEl = main.parentElement;
@@ -754,7 +817,7 @@
   side.addEventListener('keydown', e => {
     if (!e.target.classList.contains('side-grip')) return;
     const d = { ArrowLeft: 32, ArrowRight: -32 }[e.key];
-    if (d) { e.preventDefault(); setSideW(S.sideW + d); } else if (e.key === 'Home') { e.preventDefault(); setSideW(SIDE_MIN); }
+    if (d || e.key === 'Home') { e.preventDefault(); document.body.classList.add('side-keys'); setSideW(d ? S.sideW + d : SIDE_MIN); syncRuler(); requestAnimationFrame(() => document.body.classList.remove('side-keys')); }
   });
   canvasEl.addEventListener('pointerenter', () => { clearTimeout(backT); if (drag || S.sideW <= SIDE_MIN) return; backT = setTimeout(() => { if (!drag) setSideW(SIDE_MIN); }, 140); });
   canvasEl.addEventListener('pointerleave', () => clearTimeout(backT));
@@ -786,7 +849,7 @@
     entries.forEach(e => {
       if (!e.isIntersecting) return; const el = e.target; io.unobserve(el);
       if (el.classList.contains('rv-words')) { el.classList.add('in'); return; }
-      el.style.transitionDelay = Math.min(n++, 6) * 70 + 'ms'; el.classList.add('in');
+      el.style.transitionDelay = Math.min(n++, 5) * 40 + 'ms'; el.classList.add('in');
       el.addEventListener('transitionend', function done(ev) { if (ev.target !== el || ev.propertyName !== 'transform') return; el.removeEventListener('transitionend', done); el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; });
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
@@ -797,17 +860,19 @@
   }
 
   // Brand shapes on the open grid: two per gap between sections, straddling the gap so none is hidden or clipped.
+  // Larger text is a 1.2x zoom on the canvas. Positions measured on screen are divided by it before being used inside the canvas.
+  const Z = () => (S.big ? 1.2 : 1);
   function layoutDecor() {
     const col = $('#col'); if (!col) return;
-    const els = $$('[data-decor]', col), W = col.clientWidth;
-    const kids = Array.from(col.children).filter(el => /^(SECTION|FOOTER)$/.test(el.tagName) && el.offsetHeight > 0);
-    const gaps = [], ends = []; for (let i = 1; i < kids.length; i++) { gaps.push((kids[i - 1].offsetTop + kids[i - 1].offsetHeight + kids[i].offsetTop) / 2); ends.push(kids[i - 1].offsetTop + kids[i - 1].offsetHeight); }
+    const z = Z(), cr = col.getBoundingClientRect(), W = cr.width / z, els = $$('[data-decor]', col);
+    const kids = Array.from(col.children).filter(el => /^(SECTION|FOOTER)$/.test(el.tagName) && !el.hidden).map(el => el.getBoundingClientRect()).filter(r => r.height > 0);
+    const ends = []; for (let i = 1; i < kids.length; i++) ends.push((kids[i - 1].bottom - cr.top) / z);
     const xs = [0.07, 0.72, 0.3, 0.86, 0.14, 0.6, 0.4, 0.8, 0.04, 0.66, 0.24, 0.9, 0.1, 0.56];
     els.forEach((el, j) => {
-      const g = gaps[Math.floor(j / 2)];
-      if (g == null) { el.style.opacity = 0; el.style.top = el.style.left = '0px'; return; }
-      const w = el.offsetWidth, h = el.offsetHeight || w;
-      el.style.top = Math.round(ends[Math.floor(j / 2)] - h * (j % 2 ? 0.62 : 0.52)) + 'px';
+      const end = ends[Math.floor(j / 2)];
+      if (end == null) { el.style.opacity = 0; el.style.top = el.style.left = '0px'; return; }
+      const w = parseFloat(getComputedStyle(el).width) || 80, h = w * (+el.dataset.ar || 1);
+      el.style.top = Math.round(end - h * (j % 2 ? 0.62 : 0.52)) + 'px';
       el.style.left = Math.round(Math.min(W - w * 0.8, Math.max(-w * 0.2, W * xs[j % xs.length]))) + 'px';
       el.style.opacity = 1;
     });
@@ -823,29 +888,29 @@
     if (pipe && pipe.raf) cancelAnimationFrame(pipe.raf); pipe = null;
     const host = $('#pipeSvg'); if (!host) return;
     const cont = host.parentElement, cards = $$('[data-card]', cont).filter(c => c.offsetHeight > 0), anim = motionOK(); host.innerHTML = '';
-    const svg = E('svg', { width: cont.clientWidth, height: cont.clientHeight, fill: 'none' }); svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
-    const cr = cont.getBoundingClientRect(), segs = [];
+    const z = Z(), cr = cont.getBoundingClientRect(), segs = [];
+    const svg = E('svg', { width: cr.width / z, height: cr.height / z, fill: 'none' }); svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
     for (let i = 1; i < cards.length; i++) {
       const a = cards[i - 1].getBoundingClientRect(), c = cards[i].getBoundingClientRect();
-      const x1 = a.left - cr.left + 48, y1 = a.bottom - cr.top, x2 = c.left - cr.left + 48, y2 = c.top - cr.top, k = (y2 - y1) * 0.55;
+      const x1 = (a.left - cr.left) / z + 48, y1 = (a.bottom - cr.top) / z, x2 = (c.left - cr.left) / z + 48, y2 = (c.top - cr.top) / z, k = (y2 - y1) * 0.55;
       const p = E('path', { d: `M${x1} ${y1} C${x1} ${y1 + k} ${x2} ${y2 - k} ${x2} ${y2}`, stroke: '#0039A4', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, svg), len = p.getTotalLength();
       p.style.strokeDasharray = len + ' ' + (len + 80); p.style.strokeDashoffset = anim ? len : 0; if (anim) p.style.visibility = 'hidden';
       segs.push({ p, len, y1, y2, pts: [[x1, y1], [x2, y2]] });
     }
-    const sq = pt => { const r = E('rect', { x: pt[0] - 6, y: pt[1] - 6, width: 12, height: 12, fill: '#ffffff', stroke: '#000000', 'stroke-width': 2 }, svg); if (anim) { r.style.opacity = 0; r.style.transition = 'opacity .2s ease-out'; } return r; };
+    const sq = pt => { const r = E('rect', { x: pt[0] - 6, y: pt[1] - 6, width: 12, height: 12, fill: '#ffffff', stroke: '#000000', 'stroke-width': 2 }, svg); if (anim) { r.style.opacity = 0; r.style.transition = 'opacity 200ms cubic-bezier(0.23,1,0.32,1)'; } return r; };
     segs.forEach(s => { s.a = sq(s.pts[0]); s.c = sq(s.pts[1]); });
     const tip = E('g', { stroke: '#000000', 'stroke-width': 1.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', fill: '#ffffff' }, svg);
     E('path', { d: 'm18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18z' }, tip);
     E('path', { d: 'M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z' }, tip);
     E('path', { d: 'm2.3 2.3 7.286 7.286' }, tip); E('circle', { cx: 11, cy: 11, r: 2 }, tip);
-    tip.style.opacity = 0; tip.style.transition = 'opacity .2s ease-out';
+    tip.style.opacity = 0; tip.style.transition = 'opacity 200ms cubic-bezier(0.23,1,0.32,1)';
     host.appendChild(svg);
     if (anim) { pipe = { cont, segs, tip, cur: null, target: 0, raf: 0 }; updatePipe(); }
   }
   // Scroll sets a target; the drawing eases toward it, forward or backward.
   function updatePipe() {
     const P = pipe; if (!P || !P.cont.isConnected) return;
-    P.target = innerHeight * 0.6 - P.cont.getBoundingClientRect().top;
+    P.target = (innerHeight * 0.6 - P.cont.getBoundingClientRect().top) / Z();
     if (P.cur === null) { P.cur = P.target; drawPipe(P.cur); return; }
     if (!P.raf) P.raf = requestAnimationFrame(stepPipe);
   }
@@ -870,12 +935,12 @@
   function buildHistPen() {
     const host = $('#vhpen'), col = $('#vhcol'); hsegs = null; if (!host || !col) return;
     host.innerHTML = ''; if (isNarrow()) return;
-    const cr = col.getBoundingClientRect(), W = cr.width, frames = $$('[data-frame]', col);
-    const svg = E('svg', { width: W, height: cr.height, fill: 'none' }, host); svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+    const z = Z(), cr = col.getBoundingClientRect(), W = cr.width / z, frames = $$('[data-frame]', col);
+    const svg = E('svg', { width: W, height: cr.height / z, fill: 'none' }, host); svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
     hsegs = [];
     for (let i = 1; i < frames.length; i++) {
       const a = frames[i - 1].getBoundingClientRect(), b = frames[i].getBoundingClientRect(), s = i % 2 ? 1 : -1;
-      const x1 = W * (0.5 - s * 0.16), y1 = a.bottom - cr.top, x2 = W * (0.5 + s * 0.16), y2 = b.top - cr.top, k = (y2 - y1) * 0.7, g = E('g', {}, svg);
+      const x1 = W * (0.5 - s * 0.16), y1 = (a.bottom - cr.top) / z, x2 = W * (0.5 + s * 0.16), y2 = (b.top - cr.top) / z, k = (y2 - y1) * 0.7, g = E('g', {}, svg);
       const h = [E('line', { x1, y1, x2: x1, y2: y1 + k * 0.6, stroke: '#0039A4', 'stroke-width': 1 }, g), E('circle', { cx: x1, cy: y1 + k * 0.6, r: 3.5, fill: '#fff', stroke: '#0039A4', 'stroke-width': 1.5 }, g),
         E('line', { x1: x2, y1: y2, x2, y2: y2 - k * 0.6, stroke: '#0039A4', 'stroke-width': 1 }, g), E('circle', { cx: x2, cy: y2 - k * 0.6, r: 3.5, fill: '#fff', stroke: '#0039A4', 'stroke-width': 1.5 }, g)];
       const path = E('path', { d: `M${x1} ${y1} C${x1} ${y1 + k} ${x2} ${y2 - k} ${x2} ${y2}`, stroke: '#0039A4', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
@@ -888,7 +953,7 @@
   }
   function updateHistPen() {
     const col = $('#vhcol'); if (!col || !hsegs || !hsegs.length) return;
-    const ty = innerHeight * 0.72 - col.getBoundingClientRect().top, anim = motionOK(); let tip = null;
+    const ty = (innerHeight * 0.72 - col.getBoundingClientRect().top) / Z(), anim = motionOK(); let tip = null;
     hsegs.forEach(s => {
       const p = anim ? Math.min(1, Math.max(0, (ty - s.y1) / (s.y2 - s.y1))) : 1;
       s.path.style.strokeDashoffset = s.len * (1 - p);
@@ -924,9 +989,9 @@
   function navigate(page, layer) {
     const changed = page !== S.page;
     jumpUntil = Date.now() + 1400;
-    if (S.hist != null) { S.page = page; syncHash(); renderChrome(); renderPanel(); renderMain(); scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (S.hist != null) { S.page = page; syncHash(); renderChrome(); renderPanel(); renderSide(); renderMain(); scrollTo({ top: 0, behavior: 'instant' }); return; }
     S.page = page; S.layer = layer || (changed ? FIRST[page] : S.layer);
-    if (changed) { S.unlocked = page === 'home' ? S.unlocked : S.unlocked; syncHash(); renderChrome(); renderPanel(); renderMain(); renderTools(); }
+    if (changed) { syncHash(); renderChrome(); renderPanel(); renderSide(); renderMain(); renderTools(); }
     else markLayer();
     const el = layer && $(`[data-layer="${layer}"]`, main);
     if (el && el.hidden) { S.hidden[layer] = false; applyHidden(); renderPanel(); afterLayout(); }
@@ -963,9 +1028,9 @@
     if (S.hist != null) { renderMain(); return; }
     $$('.tab', main).forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; if (focus && j === i) t.focus(); });
     const p = $('#tabpanel'); p.setAttribute('aria-labelledby', 'tab-' + i); p.innerHTML = tabPanel();
-    if (motionOK()) {
-      p.firstElementChild.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 250, easing: 'cubic-bezier(0.23,1,0.32,1)' });
-      $$('.fig', p).forEach((f, j) => f.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 60 + j * 60, easing: 'cubic-bezier(0.23,1,0.32,1)', fill: 'backwards' }));
+    if (motionOK() && !focus) {
+      p.firstElementChild.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(0.23,1,0.32,1)' });
+      $$('.fig', p).forEach((f, j) => f.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 250, delay: 40 + j * 40, easing: 'cubic-bezier(0.23,1,0.32,1)', fill: 'backwards' }));
     }
   }
   // Results wheel: one slice per class, eased from wherever it is to the new split each time a vote lands.
@@ -977,7 +1042,7 @@
   }
   function updateVote(animate) {
     const v = voteCalc(), el = $('#pie', main); if (!el) return;
-    const to = v.rows.map(r => r.frac), from = pieCur.slice(), dur = animate && motionOK() ? 700 : 0, t0 = performance.now(), fromPct = animate ? parseInt($('#piePct', main).textContent, 10) || 0 : 0;
+    const to = v.rows.map(r => r.frac), from = pieCur.slice(), dur = animate && motionOK() ? 500 : 0, t0 = performance.now(), fromPct = animate ? parseInt($('#piePct', main).textContent, 10) || 0 : 0;
     $('#pieLead', main).textContent = v.lead ? v.lead.label : 'No votes yet';
     $('#pieKey', main).innerHTML = v.rows.map(r => `<li><i style="background:${r.color}"></i><span>${r.label}</span><b>${v.total ? r.pct + '%' : ''}</b></li>`).join('');
     cancelAnimationFrame(pieRaf);
@@ -1040,7 +1105,7 @@
     else if (a === 'side') toggleSide(!S.side);
     else if (a === 'sfilter') { S.sideFilter = d.k; renderSide(true); }
     else if (a === 'reel') { const r = $('#reel-' + d.id); r.scrollBy({ left: +d.d * r.clientWidth * 0.86, behavior: motionOK() ? 'smooth' : 'auto' }); }
-    else if (a === 'hgo') { const changed = d.page !== S.page; if (changed) { S.page = d.page; syncHash(); renderChrome(); renderPanel(); renderMain(); } const t = d.hash && document.getElementById(d.hash); scrollTo({ top: t ? t.getBoundingClientRect().top + scrollY - 72 : 0, behavior: changed || !motionOK() ? 'instant' : 'smooth' }); }
+    else if (a === 'hgo') { const changed = d.page !== S.page; if (changed) { S.page = d.page; syncHash(); renderChrome(); renderPanel(); renderSide(); renderMain(); } const t = d.hash && document.getElementById(d.hash); scrollTo({ top: t ? t.getBoundingClientRect().top + scrollY - 72 : 0, behavior: changed || !motionOK() ? 'instant' : 'smooth' }); }
     else if (a === 'panel') { S.panel = d.k; renderPanel(); renderChrome(); }
     else if (a === 'pages') { S.pagesOpen = !S.pagesOpen; renderPanel(); }
     else if (a === 'kids') { S.kidsOpen = !S.kidsOpen; renderPanel(); }
@@ -1049,7 +1114,7 @@
     else if (a === 'replay') replay();
     else if (a === 'notes') { S.notes = !S.notes; renderPanel(); if (S.hist != null) { renderMain(); animateNotes(); } }
     else if (a === 'versions') { if (isNarrow()) setHist(S.hist != null ? null : 3); else { S.panel = S.panel === 'versions' ? 'layers' : 'versions'; renderPanel(); renderChrome(); } }
-    else if (a === 'big') { S.big = !S.big; renderChrome(); afterLayout(); }
+    else if (a === 'big') { S.big = !S.big; renderChrome(); pipe = null; afterLayout(); requestAnimationFrame(() => { layoutDecor(); buildPen(); onScroll(); }); }
     else if (a === 'tab') selectTab(+d.i);
     else if (a === 'vote-next') nextVoter();
     else if (a === 'tool') { S.tool = d.k; renderTools(); }
@@ -1073,7 +1138,8 @@
   function start() { if (ready) return; ready = true; observe(); animateSide(); }
   function runIntro() {
     const el = $('#intro');
-    if (!PLAY_INTRO || !motionOK()) { el.style.display = 'none'; start(); return; }
+    let seen = false; try { seen = sessionStorage.getItem('cc-intro') === '1'; sessionStorage.setItem('cc-intro', '1'); } catch (e) {}
+    if (!PLAY_INTRO || !motionOK() || seen) { el.style.display = 'none'; start(); return; }
     const cv = $('canvas', el), logo = $('img', el), ctx = cv.getContext('2d'), TAU = Math.PI * 2;
     const IN = 1300, HOLD = 700, OUT = 1000, cols = ['#0BFFFF', '#5EFFB6', '#0039A4', '#ffffff'];
     let W, H, R, D, t0 = performance.now(), raf = 0, cleared = false;
